@@ -1,0 +1,21 @@
+; Drop this file at Engine/Programs/UnrealMultiUserServer/Config/DefaultEngine.ini
+; in your packaged build (build.ps1 does this for you automatically).
+;
+; QuicMessaging is intentionally excluded from ProgramEnabledPlugins below.
+; It depends on libmsquic, which the Program target doesn't ship, and
+; you don't need it: this setup runs UDP transport only.
+
+[URL]
+GameNameShort=MUS
+
+[Plugins]
++ProgramEnabledPlugins="UdpMessaging"
++ProgramEnabledPlugins="ConcertSyncServer"
+
+[/Script/MacTargetPlatform.XcodeProjectSettings]
+TemplateMacPlist=(FilePath="/Engine/Source/Programs/UnrealMultiUserServer/Resources/Mac/Info.plist")
+
+; Change this to whatever should show up in the Multi-User Browser.
+; Without it, the server falls back to the host machine's hostname.
+[/Script/ConcertServer.ConcertServerConfig]
+ServerName=MyMultiUserServer

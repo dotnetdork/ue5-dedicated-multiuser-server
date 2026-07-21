@@ -1,0 +1,13 @@
+# Local secrets/config
+.env
+
+# Packaged engine output (built via build.ps1, or copied in manually)
+Engine/
+dist/
+
+# Runtime/session data
+Saved/
+Intermediate/
+
+# Build staging artifacts
+*.tar.gz

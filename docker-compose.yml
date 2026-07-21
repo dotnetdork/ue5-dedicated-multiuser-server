@@ -1,0 +1,25 @@
+name: ue5-multiuser
+
+services:
+  server:
+    build: .
+    image: ue5-multiuser-server:${UE_VERSION:-latest}
+    container_name: ue5-multiuser
+    network_mode: host
+    restart: unless-stopped
+    mem_limit: ${MEM_LIMIT:-512m}
+    cpus: ${CPU_LIMIT:-1.5}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      - BIND_IP=${BIND_IP:?Set BIND_IP in .env to your server's VPN/Tailscale address}
+      - MU_PORT=${MU_PORT:-7000}
+      - WAIT_IFACE=${WAIT_IFACE:-}
+    volumes:
+      - ./Saved:/app/Engine/Programs/UnrealMultiUserServer/Saved
+      - ./Intermediate:/app/Engine/Programs/UnrealMultiUserServer/Intermediate
